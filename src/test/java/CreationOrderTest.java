@@ -1,7 +1,9 @@
+import io.qameta.allure.Step;
 import io.restassured.RestAssured;
 import org.example.Order;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -17,12 +19,12 @@ public class CreationOrderTest {
     @BeforeEach
     void setUp() {
         RestAssured.baseURI = "https://qa-scooter.education-services.ru";
-
     }
 
     @ParameterizedTest
     @MethodSource("providerOrderTestData")
     @DisplayName("Создание заказа с разными вариантами цветов")
+    @Step("Запросы на создание заказа с разными вариантами цветов")
 
     void createOrderWithDifferentColour(List<String> color) {
 

@@ -1,3 +1,4 @@
+import io.qameta.allure.Step;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.example.Courier;
@@ -25,38 +26,36 @@ public class LoginCourierTest {
     }
 
     @AfterEach
+    @Step("Удаление созданного курьера")
     public void tearDown() {
 
         if (courierId != 0) {
             HashMap<String, String> queryForDeletion = new HashMap<>();
             queryForDeletion.put("id", String.valueOf(courierId));
 
-            Response responseForDeletion = given()
+            given()
                     .header("Content-Type", "application/json")
                     .body(queryForDeletion)
                     .when()
-                    .delete("/api/v1/courier/" + courierId);
-
-            responseForDeletion.then().statusCode(200);
+                    .delete("/api/v1/courier/" + courierId)
+                    .then().statusCode(200);
         }
 
     }
 
     @Test
     @DisplayName("Успешный логин курьера")
-
+    @Step("Запрос на успешный логин курьера")
     void loginCourierSuccess() {
 
         Courier courier = new Courier("Alexander_" + UUID.randomUUID().toString().substring(0, 8), "12345", "Alex");
 
-        Response response =
-                given()
-                        .header("Content-Type", "application/json")
-                        .body(courier)
-                        .when()
-                        .post("/api/v1/courier");
-
-        response.then()
+        given()
+                .header("Content-Type", "application/json")
+                .body(courier)
+                .when()
+                .post("/api/v1/courier")
+                .then()
                 .assertThat().body("ok", equalTo(true))
                 .statusCode(201);
 
@@ -64,12 +63,11 @@ public class LoginCourierTest {
         bodyForLogin.put("login", courier.getLogin());
         bodyForLogin.put("password", courier.getPassword());
 
-
         Response responseAfterLogin =
                 given()
                         .header("Content-Type", "application/json")
                         .body(bodyForLogin)
-                .when()
+                        .when()
                         .post("/api/v1/courier/login");
 
         responseAfterLogin.then()
@@ -85,7 +83,7 @@ public class LoginCourierTest {
 
     @Test
     @DisplayName("Неуспешный логин курьера без логина")
-
+    @Step("Запрос на логин курьера без его логина")
     void loginCourierWithoutLogin() {
 
         Map<String, String> bodyForLogin = new HashMap<>();
@@ -103,7 +101,7 @@ public class LoginCourierTest {
 
     @Test
     @DisplayName("Неуспешный логин курьера без пароля")
-
+    @Step("Запрос на логин курьера без пароля")
     void loginCourierWithoutPassword() {
 
         Map<String, String> bodyForLogin = new HashMap<>();
@@ -121,7 +119,7 @@ public class LoginCourierTest {
 
     @Test
     @DisplayName("Логин с неправильными данными")
-
+    @Step("Запрос на логин курьера с неправильными данными")
     void loginWithWrongLogin() {
         Map<String, String> bodyForLogin = new HashMap<>();
         bodyForLogin.put("login", "abcdefghijklmn");
