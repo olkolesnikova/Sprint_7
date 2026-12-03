@@ -94,11 +94,13 @@ public class Order {
         this.comment = comment;
     }
 
-    public List<String> getColour() {
+    public List<String> getColor() {
         return color;
     }
 
-    public void setColour(List<String> colour) {
-        this.color = colour;
+    public void setColor(List<String> color) {
+        this.color = color;
     }
+
+
 }
